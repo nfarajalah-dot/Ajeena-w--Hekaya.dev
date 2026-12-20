@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عجينة وحكاية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>عجينة وحكاية</h2>
+
+        <button type="button" id="menu-toggle" aria-label="فتح القائمة"
+            aria-expanded="false" aria-controls="main-nav">
+            ☰
+        </button>
+
+        <nav id="main-nav">
+            <a href="#home">الرئيسية</a>
+            <a href="#products">المنتجات</a>
+            <a href="#wishlist">المفضلة </a>
+            <a href="#cart">السلة</a>
+            <a href="#contact">تواصل معنا</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="login.html" id="login-link">تسجيل الدخول</a>
+            <a href="register.html" id="register-link">إنشاء حساب</a>
+            <span id="user-name"></span>
+
+            <button type="button" id="logout-btn" class="btn" style="display: none;">
+                تسجيل الخروج
+            </button>
+
+            <a href="#cart" class="cart-link">
+                🛒 <span id="cart-count">0</span>
+            </a>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div>
+            <h1>عجينة وحكاية</h1>
+            <p>أشهى المعجنات الطازجة.. محضرة بمذاق عالي 🌮</p>
+            <a href="#products" class="btn">تسوقي الآن</a>
+        </div>
+
+        <img src="hero.jpg" alt="عجينة وحكاية">
+    </section>
+
+    <section id="products">
+        <h2>منتجاتنا</h2>
+
+        <div class="product-filters">
+            <input type="text" id="search" placeholder="ابحثي عن منتج...">
+
+            <select id="category">
+                <option value="all">جميع المنتجات</option>
+                <option value="croissant">كرواسون</option>
+                <option value="pies">فطائر</option>
+                <option value="manakish">مناقيش</option>
+                <option value="pizza">بيتزا</option>
+            </select>
+
+            <select id="sort">
+                <option value="default">ترتيب المنتجات</option>
+                <option value="low">السعر: من الأقل للأعلى</option>
+                <option value="high">السعر: من الأعلى للأقل</option>
+            </select>
+        </div>
+
+        <div id="products-container" class="products-container"></div>
+        <p id="no-results">لا توجد منتجات مطابقة للبحث.</p>
+    </section>
+
+    <section id="api-products">
+        <h2>منتجات غذائية مقترحة 🍽️</h2>
+        <p id="api-loading">جاري تحميل المنتجات...</p>
+        <p id="api-error"></p>
+        <div id="api-products-container" class="products-container"></div>
+    </section>
+
+    <section id="wishlist">
+        <h2>قائمة المفضلة </h2>
+        <div id="wishlist-container" class="products-container"></div>
+        <p id="empty-wishlist">قائمة المفضلة فارغة.</p>
+    </section>
+
+    <section id="details">
+        <h2>تفاصيل المنتج</h2>
+        <div id="product-details">
+            اختاري منتجًا لعرض تفاصيله.
+        </div>
+    </section>
+
+    <section id="cart">
+        <h2>سلة التسوق 🛒</h2>
+
+        <div id="cart-container"></div>
+
+        <div class="coupon-section">
+            <h3>كود الخصم 🎁</h3>
+            <input type="text" id="coupon-code" placeholder="أدخلي كود الخصم">
+
+            <button type="button" class="btn" id="apply-coupon">
+                تطبيق الكوبون
+            </button>
+
+            <p id="coupon-message"></p>
+        </div>
+
+        <div class="cart-summary">
+            <h3>المجموع الفرعي: <span id="subtotal">0</span> شيكل</h3>
+            <h3>تكلفة الشحن: <span id="shipping">0</span> شيكل</h3>
+            <h3>الخصم: <span id="discount">0</span> شيكل</h3>
+            <h3>الإجمالي النهائي: <span id="total">0</span> شيكل</h3>
+        </div>
+
+        <a href="checkout.html" class="btn">إتمام الطلب</a>
+    </section>
+
+    <section id="contact">
+        <h2>تواصل معنا</h2>
+
+        <form id="contact-form">
+            <input type="text" placeholder="الاسم" required>
+            <input type="email" placeholder="البريد الإلكتروني" required>
+            <textarea placeholder="رسالتك..." required></textarea>
+            <button type="submit" class="btn">إرسال</button>
+        </form>
+    </section>
+
+    <footer>
+        <h3>عجينة وحكاية</h3>
+        <p>كل قطعة.. وراها حكاية من الطعم 🌮</p>
+
+        <div class="footer-links">
+            <a href="#home">الرئيسية</a>
+            <a href="#products">منتجاتنا</a>
+            <a href="#wishlist">المفضلة</a>
+            <a href="#cart">سلة التسوق</a>
+            <a href="#contact">تواصل معنا</a>
+        </div>
+
+        <p class="copyright">جميع الحقوق محفوظة @2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

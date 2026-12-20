@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>إتمام الطلب | عجينة وحكاية</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        
+        #checkout {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 40px;
+            background-color: #FFFDF9;
+            border-radius: 20px;
+            box-shadow: 0 4px 18px #00000010;
+        }
+
+        #checkout > h2 {
+            font-size: 30px;
+            margin-bottom: 30px;
+            color: #80583D;
+        }
+
+        #checkout-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        #checkout-form h3 {
+            color: #80583D;
+            font-size: 20px;
+            line-height: 1.6;
+            margin-top: 18px;
+            margin-bottom: 5px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #EADDCF;
+        }
+
+        #checkout-form input,
+        #checkout-form select {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #DDC8B5;
+            border-radius: 9px;
+            background-color: white;
+            color: #49372B;
+            font-size: 15px;
+            outline: none;
+        }
+
+        #checkout-form input:focus,
+        #checkout-form select:focus {
+            border-color: #A36E49;
+        }
+
+        #checkout-products {
+            background-color: #FAF6F0;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 5px 0;
+        }
+
+        #checkout-products p {
+            padding: 10px 5px;
+            border-bottom: 1px solid #EADDCF;
+            line-height: 1.8;
+        }
+
+        #checkout-products p:last-child {
+            border-bottom: none;
+        }
+
+        #checkout-form > p {
+            color: #49372B;
+            font-size: 16px;
+            line-height: 1.8;
+            padding: 3px 0;
+        }
+
+        #checkout-form > h3:last-of-type {
+            background-color: #F0E3D4;
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            margin-top: 10px;
+        }
+
+        #checkout-form button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 14px;
+            font-size: 16px;
+        }
+
+        #order-message {
+            text-align: center;
+            color: #80583D;
+            font-weight: bold;
+            font-size: 17px;
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            #checkout {
+                margin: 20px 4%;
+                padding: 22px 15px;
+            }
+
+            #checkout > h2 {
+                font-size: 24px;
+            }
+
+            #checkout-form h3 {
+                font-size: 18px;
+            }
+
+            #checkout-form input,
+            #checkout-form select {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>عجينة وحكاية</h2>
+
+        <nav>
+            <a href="index.html">العودة للمتجر</a>
+        </nav>
+    </header>
+
+    <section id="checkout">
+
+        <h2>إتمام الطلب 🛒</h2>
+
+        <form id="checkout-form">
+
+            <h3>بيانات العميل</h3>
+
+            <input
+                type="text"
+                id="customer-name"
+                placeholder="الاسم الكامل"
+                required
+            >
+
+            <input
+                type="tel"
+                id="customer-phone"
+                placeholder="رقم الهاتف"
+                required
+            >
+
+            <input
+                type="email"
+                id="customer-email"
+                placeholder="البريد الإلكتروني"
+                required
+            >
+
+            <h3>عنوان التوصيل</h3>
+
+            <input
+                type="text"
+                id="customer-address"
+                placeholder="المدينة والمنطقة والشارع"
+                required
+            >
+
+            <h3>طريقة الدفع</h3>
+
+            <select id="payment-method" required>
+                <option value="">اختاري طريقة الدفع</option>
+                <option value="cash">الدفع عند الاستلام</option>
+                <option value="electronic">دفع إلكتروني (تجريبي)</option>
+            </select>
+
+            <h3>مراجعة الطلب</h3>
+
+            <div id="checkout-products"></div>
+
+            <p>
+                المجموع الفرعي:
+                <span id="checkout-subtotal">0</span>
+                شيكل
+            </p>
+
+            <p>
+                تكلفة الشحن:
+                <span id="checkout-shipping">0</span>
+                شيكل
+            </p>
+
+            <p>
+                الخصم:
+                <span id="checkout-discount">0</span>
+                شيكل
+            </p>
+
+            <h3>
+                الإجمالي النهائي:
+                <span id="checkout-total">0</span>
+                شيكل
+            </h3>
+
+            <button type="submit" class="btn">
+                تأكيد الطلب
+            </button>
+
+        </form>
+
+        <p id="order-message"></p>
+
+    </section>
+
+    <footer>
+        <h3>عجينة وحكاية</h3>
+        <p>كل قطعة.. وراها حكاية من الطعم 🌮</p>
+    </footer>
+
+    <script>
+
+        const products = [
+            { id: 1, name: "كرواسون", price: 8 },
+            { id: 2, name: "فطائر", price: 7 },
+            { id: 3, name: "مناقيش", price: 6 },
+            { id: 4, name: "بيتزا صغيرة", price: 9 },
+            { id: 5, name: "كرواسون بالشوكولاتة", price: 10 }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        const couponCode = localStorage.getItem("couponCode");
+
+        function displayOrder() {
+
+            const container = document.getElementById("checkout-products");
+
+            container.innerHTML = "";
+
+            let subtotal = 0;
+
+            cart.forEach(item => {
+
+                const product = products.find(p => p.id === item.id);
+
+                if (!product) return;
+
+                const itemTotal = product.price * item.quantity;
+
+                subtotal += itemTotal;
+
+                container.innerHTML += `
+                    <p>
+                        ${product.name}
+                        × ${item.quantity}
+                        = ${itemTotal} شيكل
+                    </p>
+                `;
+            });
+
+            const shipping = subtotal > 0 ? 5 : 0;
+
+            const discount =
+                couponCode === "SAVE10" && subtotal > 0
+                ? subtotal * 0.10
+                : 0;
+
+            const total = subtotal + shipping - discount;
+
+            document.getElementById("checkout-subtotal").textContent = subtotal;
+
+            document.getElementById("checkout-shipping").textContent = shipping;
+
+            document.getElementById("checkout-discount").textContent =
+                discount.toFixed(2);
+
+            document.getElementById("checkout-total").textContent =
+                total.toFixed(2);
+        }
+
+        document.getElementById("checkout-form").addEventListener("submit", function(e) {
+
+            e.preventDefault();
+
+            if (cart.length === 0) {
+                alert("السلة فارغة، أضيفي منتجات أولاً.");
+                return;
+            }
+
+            const name = document.getElementById("customer-name").value;
+
+            const message = document.getElementById("order-message");
+
+            message.textContent =
+                "شكراً " + name + "، تم تأكيد طلبك بنجاح! ";
+
+            localStorage.removeItem("cart");
+            localStorage.removeItem("couponCode");
+
+            cart = [];
+
+            this.reset();
+
+            displayOrder();
+        });
+
+        displayOrder();
+    </script>
+
+</body>
+</html>

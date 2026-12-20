@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب | عجينة وحكاية</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #FAF6F0;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            color: #49372B;
+        }
+
+        header {
+            background: #fff;
+            padding: 18px 6%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            margin: 0;
+            color: #8B5E3C;
+            font-size: 25px;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #49372B;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #B17A50;
+        }
+
+        .form-container {
+            width: min(92%, 480px);
+            margin: 55px auto;
+            padding: 35px;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(73, 55, 43, 0.09);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin: 0 0 10px;
+            color: #795438;
+            font-size: 27px;
+        }
+
+        .form-container > p:first-of-type {
+            text-align: center;
+            color: #8b8179;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: bold;
+            color: #49372B;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #e4d8cc;
+            border-radius: 9px;
+            background: #fffdfb;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #A87851;
+            box-shadow: 0 0 0 3px rgba(168, 120, 81, 0.12);
+        }
+
+        #registerForm button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #8B5E3C;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #registerForm button:hover {
+            background: #6F472D;
+        }
+
+        .form-message {
+            text-align: center;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .login-text {
+            text-align: center;
+            margin-top: 24px;
+            color: #75675c;
+            font-size: 14px;
+        }
+
+        .login-text a {
+            color: #8B5E3C;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #49372B;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 16px 5%;
+            }
+
+            .navbar {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .form-container {
+                margin: 30px auto;
+                padding: 25px 20px;
+            }
+
+            .form-container h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container navbar">
+            <h2 class="logo">عجينة وحكاية </h2>
+
+            <nav>
+                <a href="index.html">الرئيسية</a>
+                <a href="login.html">تسجيل الدخول</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="form-container">
+
+        <h2>إنشاء حساب جديد</h2>
+        <p>انضمي إلينا واستمتعي بأشهى المخبوزات </p>
+
+        <form id="registerForm">
+
+            <div class="form-group">
+                <label for="name">الاسم الكامل</label>
+                <input type="text" id="name"
+                    placeholder="أدخل اسمك الكامل" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">البريد الإلكتروني</label>
+                <input type="email" id="email"
+                    placeholder="أدخل بريدك الإلكتروني" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">كلمة المرور</label>
+                <input type="password" id="password"
+                    placeholder="أدخل كلمة المرور" required minlength="6">
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">تأكيد كلمة المرور</label>
+                <input type="password" id="confirmPassword"
+                    placeholder="أعد إدخال كلمة المرور" required minlength="6">
+            </div>
+
+            <button type="submit">إنشاء الحساب</button>
+
+            <p id="registerMessage" class="form-message"></p>
+
+        </form>
+
+        <p class="login-text">
+            لديك حساب بالفعل؟
+            <a href="login.html">تسجيل الدخول</a>
+        </p>
+
+    </main>
+
+    <footer>
+        <p>© 2026 عجينة وحكاية - جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script>
+        const registerForm = document.getElementById("registerForm");
+        const registerMessage = document.getElementById("registerMessage");
+
+        registerForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (password !== confirmPassword) {
+                registerMessage.style.color = "red";
+                registerMessage.textContent = "كلمتا المرور غير متطابقتين.";
+                return;
+            }
+
+            const user = {
+                name: name,
+                email: email,
+                password: password
+            };
+
+            localStorage.setItem("user", JSON.stringify(user));
+
+            registerMessage.style.color = "green";
+            registerMessage.textContent = "تم إنشاء الحساب بنجاح ";
+
+            registerForm.reset();
+
+            setTimeout(() => {
+                window.location.href = "login.html";
+            }, 1200);
+        });
+    </script>
+
+</body>
+</html>
